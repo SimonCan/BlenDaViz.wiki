@@ -1,0 +1,65 @@
+# BlenDaViz Wiki
+
+## Set Up
+BlenDaViz requires Blender version 2.8 or above and is not compatible with any previous version due to syntax changes. It also requires the Python libraries numpy, scipy, eqtools and matplotlib, which can be installed via your package manager or via pip.
+
+Note that the version of the library must correspond to the version of the inbuilt Python of Blender, rather than the one installed on your system. If both match you are lucky and have an easy installation. If not you need to follow some simple steps, as explained below.
+
+After the successful installation of Blender and the required libraries you need to download the BlenDaViz library and can store it wherever on your PC, say `~/libs/blendaviz`. You now need to set your `PYTHONPATH` variable on your system, which can be different depending on what operating system you are using and what shell (bash or tcsh). On any Unix system (Linux, MacOS, BSD) using bash just add this to your `~/.bashrc`:
+```bash
+export PYTHONPATH=$PYTHONPATH:~/libs
+```
+
+Once you start Blender, open a Python console in Blender and type `import blendaviz as blt` and you are good to go.
+
+
+### Install Blender 2.80+ and Libraries Locally
+If your already installed Blender and Python libraries work together, there is no need to read this section.
+If you are trying to use BlenDaViz on a computer that requires a manual installation of Blender and the libraries or if you are on a computer for which you do not have root/admin access follow this guide.
+
+1. **Download and extract/install [Blender](https://www.blender.org/download/) 2.80+.**
+
+2. **Extract the file.** </br>
+There will be an executable within the directory.
+Let us call this directory `blender_dir`
+
+3. **Install the required Python libraries for the correct version.** </br>
+For this you need to verify the version of the inbuilt Python of Blender.
+You find this in the directory `2.8X/python/bin/` and replace `X` with the right Blender version.
+For Blender 2.81 this is `python3.7m`.
+Now install the required libraries using pip for the correct Python version:
+```bash
+cd blender_dir/2.8X/python/bin
+./python3.7m -m pip install numpy
+./python3.7m -m pip install scipy
+./python3.7m -m pip install eqtools
+./python3.7m -m pip install matplotlib
+```
+
+
+## Usage and Examples
+
+Open Blender and within Blender a Python console.
+Import BlendaViz and numpy:
+```python
+import blendaviz as blt
+import nump as np
+```
+
+### Line Plots
+In this simple line plot we will create some data and plot them. We will also see how we can manipulate existing plots.
+```python
+# Create the data.
+z = np.linspace(0, 6*np.pi, 30)
+x = 3*np.cos(z)
+y = 3*np.sin(z)
+
+# Plot the data.
+pl = blt.plot(x, y, z, marker='cube', radius=0.5, rotation_x=z, rotation_y=np.zeros_like(x), rotation_z=np.zeros_like(x))
+
+# Change the data and replot.
+pl.x = 2*pl.x
+pl.plot()
+```
+
+## Troubleshooting
