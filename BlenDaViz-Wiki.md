@@ -1,6 +1,4 @@
-# BlenDaViz Wiki
-
-## Set Up
+# Set Up
 BlenDaViz requires Blender version 2.8 or above and is not compatible with any previous version due to syntax changes. It also requires the Python libraries numpy, scipy, eqtools and matplotlib, which can be installed via your package manager or via pip.
 
 Note that the version of the library must correspond to the version of the inbuilt Python of Blender, rather than the one installed on your system. If both match you are lucky and have an easy installation. If not you need to follow some simple steps, as explained below.
@@ -13,7 +11,7 @@ export PYTHONPATH=$PYTHONPATH:~/libs
 Once you start Blender, open a Python console in Blender and type `import blendaviz as blt` and you are good to go.
 
 
-### Install Blender 2.80+ and Libraries Locally
+## Install Blender 2.80+ and Libraries Locally
 If your already installed Blender and Python libraries work together, there is no need to read this section.
 If you are trying to use BlenDaViz on a computer that requires a manual installation of Blender and the libraries or if you are on a computer for which you do not have root/admin access follow this guide.
 
@@ -37,7 +35,7 @@ cd blender_dir/2.8X/python/bin
 ```
 
 
-## Usage and Examples
+# Usage and Examples
 
 Open Blender and within Blender a Python console.
 Import BlendaViz and numpy:
@@ -46,7 +44,7 @@ import blendaviz as blt
 import numpy as np
 ```
 
-### Marker Plots
+## Marker Plots
 In this simple line plot we will create some data and plot them. We will also see how we can manipulate existing plots.
 ```python
 # Create the data.
@@ -67,7 +65,7 @@ Now place two lights anywhere in the scene, one with rotation (85, 180, 75) and 
 ![Marker plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/marker_plot.png?raw=true "Marker plot in BlenDaViz")
 
 
-### Line Plots
+## Line Plots
 A line plot is very similar to a marker plot. It draws the data points as a line/tube.
 
 ```python
@@ -82,5 +80,21 @@ pl = blt.plot(x, y, z, radius=0.5)
 ```
 
 ![Line plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/line_plot.png?raw=true "Line plot in BlenDaViz")
+
+
+## Mesh Plots
+We can plot 2d data arrays using `mesh`. We need two 2d arrays containing the x and y coordinates of the data points.
+```
+import numpy as np
+import blendaviz as blt
+# Generate the data.
+x0 = np.linspace(-3, 3, 20)
+y0 = np.linspace(-3, 3, 20)
+x, y = np.meshgrid(x0, y0, indexing='ij')
+z = (1 - x**2-y**2)*np.exp(-(x**2+y**2)/5)
+# Genereate the mesh plot.
+mesh = blt.mesh(x, y, z)
+```
+![Mesh plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/mesh_plot.png?raw=true "Mesh plot in BlenDaViz")
 
 ## Troubleshooting
