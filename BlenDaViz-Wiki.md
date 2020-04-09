@@ -97,4 +97,24 @@ mesh = blt.mesh(x, y, z)
 ```
 ![Mesh plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/mesh_plot.png?raw=true "Mesh plot in BlenDaViz")
 
+
+## Quiver Plots
+For three-dimensional vector arrays we can user quiver to plot the vector field as arrows. We need the x, y and z-coordinates of the data points as 3d arrays.
+```
+import numpy as np
+import blendaviz as blt
+# Generate the data.
+x = np.linspace(-3, 3, 3)
+y = np.linspace(-7, 7, 7)
+z = np.linspace(-3, 3, 3)
+xx, yy, zz = np.meshgrid(x, y, z, indexing='ij')
+uu = 0.3*(xx + yy)
+vv = 0.3*xx
+ww = 0.3*zz + 0.8
+# Genereate the quiver plot.
+quiver = blt.quiver(xx, yy, zz, uu, vv, ww, length='magnitude', color='magnitude')
+```
+![Quiver plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/quiver_plot.png?raw=true "Quiver plot in BlenDaViz")
+
+
 ## Troubleshooting
