@@ -133,4 +133,24 @@ contour = blt.contour(phi, xx, yy, zz)
 ```
 ![Contour plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/contour_plot.png?raw=true "Contour plot in BlenDaViz")
 
-## Troubleshooting
+
+## Streamline Plots
+A three-dimensional vector field can be plotted as streamlines. For that we need specify the three components of the vector field as 3d arrays, the coordinates of the data points as 3d arrays and the position or number of seeds. If the number of seeds is passed, they will be randomly distributed within the domain.
+```python
+import numpy as np
+import blendaviz as blt
+# Generate the data.
+x = np.linspace(-4, 4, 100)
+y = np.linspace(-4, 4, 100)
+z = np.linspace(-4, 4, 100)
+xx, yy, zz = np.meshgrid(x, y, z, indexing='ij')
+u = -yy*np.exp(-np.sqrt(xx**2+yy**2) - zz**2)
+v = np.ones_like(u)*0.1
+w = xx*np.exp(-np.sqrt(xx**2+yy**2) - zz**2)
+# Define the position of the seeds.
+seeds = np.array([np.random.random(10)*2-1, np.zeros(10), np.random.random(10)*2-1]).T
+# Generate the streamline plot.
+streamlines = blt.streamlines(x, y, z, u, v, w, seeds=seeds, integration_time=100, integration_steps=80)
+```
+![Streamline plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/streamline_plot.png?raw=true "Streamline plot in BlenDaViz")
+
