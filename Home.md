@@ -21,7 +21,7 @@ If you are trying to use BlenDaViz on a computer that requires a manual installa
 
 2. **Extract the file.** </br>
 There will be an executable within the directory.
-Let us call this directory `blender_dir`
+Let us call this directory `blender_dir`.
 
 3. **Install the required Python libraries for the correct version.** </br>
 For this you need to verify the version of the inbuilt Python of Blender.
@@ -43,23 +43,26 @@ Open Blender and within Blender a Python console.
 Import BlendaViz and numpy:
 ```python
 import blendaviz as blt
-import nump as np
+import numpy as np
 ```
 
 ### Line Plots
 In this simple line plot we will create some data and plot them. We will also see how we can manipulate existing plots.
 ```python
 # Create the data.
-z = np.linspace(0, 6*np.pi, 30)
-x = 3*np.cos(z)
-y = 3*np.sin(z)
-
-# Plot the data.
-pl = blt.plot(x, y, z, marker='cube', radius=0.5, rotation_x=z, rotation_y=np.zeros_like(x), rotation_z=np.zeros_like(x))
-
-# Change the data and replot.
-pl.x = 2*pl.x
+y = np.linspace(0, 6*np.pi, 20)
+x = 2*np.cos(y/2)
+z = 2*np.sin(y/2)
+# Generate the scatter plot.
+pl = blt.plot(x, y, z, marker='cube', radius=0.7)
+# Change the color.
+pl.color = np.ones([x.shape[0], 4])
+pl.color[:, 0]  = np.linspace(0, 1, 20)
+pl.color[:, 1] = 0
 pl.plot()
 ```
+For rendering the image we need a camera and lights. A camera should already exist. If not click into the 3d view, press `SHIFT + a` and select `Camera`. Now place it at (26.8, 20.2, 25.6) with rotation (47.7, -1, 113).
+Now place two lights anywhere in the scene, one with rotation (85, 180, 75) and one with rotation (-180, 120, -90). Change the type to `Sun` and set the strength to 2. Now you can render the scene by pressing F12.
+
 
 ## Troubleshooting
