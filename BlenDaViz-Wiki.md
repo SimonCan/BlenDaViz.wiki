@@ -152,5 +152,5 @@ seeds = np.array([np.random.random(10)*2-1, np.zeros(10), np.random.random(10)*2
 # Generate the streamline plot.
 streamlines = blt.streamlines(x, y, z, u, v, w, seeds=seeds, integration_time=100, integration_steps=80)
 ```
-![Streamline plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/streamline_plot.png?raw=true "Streamline plot in BlenDaViz")
+![Streamline plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/streamlines_plot.png?raw=true "Streamline plot in BlenDaViz")
 
