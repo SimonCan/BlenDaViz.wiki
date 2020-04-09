@@ -46,7 +46,7 @@ import blendaviz as blt
 import numpy as np
 ```
 
-### Line Plots
+### Marker Plots
 In this simple line plot we will create some data and plot them. We will also see how we can manipulate existing plots.
 ```python
 # Create the data.
@@ -64,6 +64,23 @@ pl.plot()
 For rendering the image we need a camera and lights. A camera should already exist. If not click into the 3d view, press `SHIFT + a` and select `Camera`. Now place it at (26.8, 20.2, 25.6) with rotation (47.7, -1, 113).
 Now place two lights anywhere in the scene, one with rotation (85, 180, 75) and one with rotation (-180, 120, -90). Change the type to `Sun` and set the strength to 2. Now you can render the scene by pressing F12.
 
-![Marker plot](doc/marker_plot.png?raw=true "Marker plot in BlenDaViz")
+![Marker plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/marker_plot.png?raw=true "Marker plot in BlenDaViz")
+
+
+### Line Plots
+A line plot is very similar to a marker plot. It draws the data points as a line/tube.
+
+```python
+import blendaviz as blt
+import numpy as np
+# Generate the data.
+y = np.linspace(0, 6*np.pi, 400)
+x = 2*np.cos(y)
+z = 2*np.sin(y)
+# Generate the line plot.
+pl = blt.plot(x, y, z, radius=0.5)
+```
+
+![Line plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/line_plot.png?raw=true "Line plot in BlenDaViz")
 
 ## Troubleshooting
