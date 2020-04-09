@@ -84,7 +84,7 @@ pl = blt.plot(x, y, z, radius=0.5)
 
 ## Mesh Plots
 We can plot 2d data arrays using `mesh`. We need two 2d arrays containing the x and y coordinates of the data points.
-```
+```python
 import numpy as np
 import blendaviz as blt
 # Generate the data.
@@ -100,7 +100,7 @@ mesh = blt.mesh(x, y, z)
 
 ## Quiver Plots
 For three-dimensional vector arrays we can user quiver to plot the vector field as arrows. We need the x, y and z-coordinates of the data points as 3d arrays.
-```
+```python
 import numpy as np
 import blendaviz as blt
 # Generate the data.
@@ -116,5 +116,21 @@ quiver = blt.quiver(xx, yy, zz, uu, vv, ww, length='magnitude', color='magnitude
 ```
 ![Quiver plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/quiver_plot.png?raw=true "Quiver plot in BlenDaViz")
 
+
+## Contour Plots
+Three-dimensional scalar fields can be plotted using `contour`. We need the x, z and z-coordinates of the data points as 3d arrays.
+
+```python
+import blendaviz as blt
+# Generate the data.
+x = np.linspace(-2, 2, 21)
+y = np.linspace(-2, 2, 21)
+z = np.linspace(-2, 2, 21)
+xx, yy, zz = np.meshgrid(x, y, z, indexing='ij')
+phi = np.sin(3*xx) + np.cos(2*yy) + np.sin(zz)
+# Genereate the contour plot.
+contour = blt.contour(phi, xx, yy, zz)
+```
+![Contour plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/contour_plot.png?raw=true "Contour plot in BlenDaViz")
 
 ## Troubleshooting
