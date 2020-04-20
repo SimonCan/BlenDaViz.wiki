@@ -28,6 +28,7 @@ For Blender 2.81 this is `python3.7m`.
 Now install the required libraries using pip for the correct Python version:
 ```bash
 cd blender_dir/2.8X/python/bin
+./python3.7m -m ensurepip
 ./python3.7m -m pip install numpy
 ./python3.7m -m pip install scipy
 ./python3.7m -m pip install eqtools
