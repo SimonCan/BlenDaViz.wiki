@@ -154,3 +154,89 @@ streamlines = blt.streamlines(x, y, z, u, v, w, seeds=seeds, integration_time=10
 ```
 ![Streamline plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/streamlines_plot.png?raw=true "Streamline plot in BlenDaViz")
 
+
+# Plotting Without the Blender GUI
+There are a few occasions that you do not want to start the Blender GUI, like you don't have any compatible graphics driver installed on your system, you want to run the plot in the background, or you are on a cluster with SSH access. Computationally intensive rendering should be ideally done on a powerful computer and done over night or even several days. Here we outline how to make a plot without the GUI.
+
+We present two methods for performing a background plot. The first method is the easier one, but it requires the usage of the GUI to set up the scene, i.e. light, camera and additional rendering options. The second methods requires more coding, but is runs purely in the background.
+
+### Using the GUI to set up the scene.
+
+1. Open Blender and remove the default cube.
+2. Place the camera and light at a suitable position.
+3. Adjust any other scene and rendering options.
+4. Save your scence to something like ```my_plot.blend```.
+5. Prepare the plotting routine using BlenDaViz and save it to something like ```my_plot.py```.
+6. Start Blender from the command line using the prepared scene and the plotting script.
+```bash
+blender --background my_plot.blend -P my_plot.py
+```
+
+### Preparing the scene without the GUI, using the Blender Python commands.
+This requires a few lines of coding, as we perform all of the steps done in the GUI using the Blender Python commands. Not all of the below steps are required, but highly recommended.
+
+The steps in the script are basically:
+1. Remove any existing objects from the default scene, like the default cube at the origin.
+2. Add a suitable light and camera. You should know the extends of your plot for positioning the camera.
+3. (Optionally, Recommended) Adjust the background and rendering options.
+4. Perform the BlenDaViz plot.
+5. Render the scene and save the image.
+
+You then need to run the script using
+```bash
+blender -P my_script.py
+```
+It should be evident that using a loop you can generate animations through a sequence of images. You can use ffmpeg to put the images into a video file.
+
+```python
+# line_plot_background.py
+'''
+Plotting example for a line plot in the background.
+Usage:
+blender -P line_plot_background.py
+'''
+
+import blendaviz as blt
+import numpy as np
+import bpy
+
+# Delete all existing objects, like the default cube, light and camera.
+bpy.ops.object.select_all(action='SELECT')
+bpy.ops.object.delete(use_global=False)
+
+# Place the light.
+bpy.ops.object.light_add(type='SUN', radius=2, location=(0, 0, 0))
+
+# Place a camera.
+bpy.ops.object.camera_add(enter_editmode=False, align='VIEW', location=(30, 3*np.pi, 0),
+                          rotation=(np.pi/2, 0., np.pi/2))
+bpy.context.scene.camera = bpy.data.objects['Camera']
+
+# Change the background color.
+bpy.data.worlds["World"].node_tree.nodes["Background"].inputs[0].default_value = (1, 1, 1, 1)
+bpy.data.worlds["World"].node_tree.nodes["Background"].inputs[1].default_value = 5
+bpy.context.scene.world.cycles_visibility.scatter = False
+bpy.context.scene.world.cycles_visibility.diffuse = False
+bpy.context.scene.world.cycles_visibility.glossy = False
+bpy.context.scene.world.cycles_visibility.transmission = False
+
+# Change the rendering options.
+bpy.context.scene.render.engine = 'CYCLES'
+bpy.context.scene.render.threads_mode = 'FIXED'
+bpy.context.scene.render.threads = 4
+bpy.context.scene.cycles.samples = 256
+bpy.context.scene.render.resolution_x = 1920
+bpy.context.scene.render.resolution_y = 1080
+
+# Generate the data.
+y = np.linspace(0, 6*np.pi, 400)
+x = 2*np.cos(y)
+z = 2*np.sin(y)
+
+# Generate the line plot.
+pl = blt.plot(x, y, z, radius=0.5)
+
+# Render the image.
+bpy.data.scenes['Scene'].render.filepath = 'line_plot.png'
+bpy.ops.render.render(write_still=True)
+```
