@@ -40,7 +40,14 @@ cd blender_dir/2.8X/python/bin
 ./python3.7m -m pip install matplotlib
 ```
 
-
+4. **Upgrade the installed libraries (recommended).** </br>
+You should do this step in case you are getting error messages when using the plotting commands.
+```bash
+./python3.7m -m pip install numpy --upgrade
+./python3.7m -m pip install scipy --upgrade
+./python3.7m -m pip install eqtools --upgrade
+./python3.7m -m pip install matplotlib --upgrade
+```
 # Usage and Examples
 
 Open Blender and within Blender a Python console.
