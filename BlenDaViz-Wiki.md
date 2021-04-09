@@ -10,7 +10,7 @@ export PYTHONPATH=$PYTHONPATH:~/libs
 
 To make suer Python in Blender uses this environmental variable, you need to start Blender using:
 ```bash
-blender -python-use-system-env
+blender --python-use-system-env
 ```
 
 Once you start Blender, open a Python console in Blender and type `import blendaviz as blt` and you are good to go.
