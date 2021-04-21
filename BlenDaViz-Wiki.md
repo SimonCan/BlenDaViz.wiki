@@ -38,6 +38,7 @@ cd blender_dir/2.8X/python/bin
 ./python3.7m -m pip install scipy
 ./python3.7m -m pip install eqtools
 ./python3.7m -m pip install matplotlib
+./python3.7m -m pip install scikit-image
 ```
 
 4. **Upgrade the installed libraries (recommended).** </br>
