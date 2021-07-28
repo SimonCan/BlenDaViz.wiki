@@ -8,7 +8,7 @@ After the successful installation of Blender and the required libraries you need
 export PYTHONPATH=$PYTHONPATH:~/libs
 ```
 
-To make suer Python in Blender uses this environmental variable, you need to start Blender using:
+To make sure Python in Blender uses this environmental variable, you need to start Blender using:
 ```bash
 blender --python-use-system-env
 ```
