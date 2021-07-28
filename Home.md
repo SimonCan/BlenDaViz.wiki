@@ -73,8 +73,7 @@ pl.color[:, 0]  = np.linspace(0, 1, 20)
 pl.color[:, 1] = 0
 pl.plot()
 ```
-For rendering the image we need a camera and lights. A camera should already exist. If not click into the 3d view, press `SHIFT + a` and select `Camera`. Now place it at (26.8, 20.2, 25.6) with rotation (47.7, -1, 113).
-Now place two lights anywhere in the scene, one with rotation (85, 180, 75) and one with rotation (-180, 120, -90). Change the type to `Sun` and set the strength to 2. Now you can render the scene by pressing F12.
+Now you can render the scene by pressing F12.
 
 ![Marker plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/marker_plot.png?raw=true "Marker plot in BlenDaViz")
 
@@ -177,14 +176,14 @@ We present two methods for performing a background plot. The first method is the
 ### Using the GUI to set up the scene.
 
 1. Open Blender and remove the default cube.
-2. Place the camera and light at a suitable position.
-3. Adjust any other scene and rendering options.
-4. Save your scence to something like ```my_plot.blend```.
-5. Prepare the plotting routine using BlenDaViz and save it to something like ```my_plot.py```.
-6. Start Blender from the command line using the prepared scene and the plotting script.
+2. Adjust any other scene and rendering options.
+3. Save your scence to something like ```my_plot.blend```.
+4. Prepare the plotting routine using BlenDaViz and save it to something like ```my_plot.py```.
+5. Start Blender from the command line using the prepared scene and the plotting script.
 ```bash
 blender --background my_plot.blend -P my_plot.py
 ```
+This will use your blender scene and execute the plotting script.
 
 ### Preparing the scene without the GUI, using the Blender Python commands.
 This requires a few lines of coding, as we perform all of the steps done in the GUI using the Blender Python commands. Not all of the below steps are required, but highly recommended.
