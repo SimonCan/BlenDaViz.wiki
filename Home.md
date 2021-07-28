@@ -190,10 +190,9 @@ This requires a few lines of coding, as we perform all of the steps done in the 
 
 The steps in the script are basically:
 1. Remove any existing objects from the default scene, like the default cube at the origin.
-2. Add a suitable light and camera. You should know the extends of your plot for positioning the camera.
-3. (Optionally, Recommended) Adjust the background and rendering options.
-4. Perform the BlenDaViz plot.
-5. Render the scene and save the image.
+2. (Optionally, Recommended) Adjust the background and rendering options.
+3. Perform the BlenDaViz plot.
+4. Render the scene and save the image.
 
 You then need to run the script using
 ```bash
@@ -216,14 +215,6 @@ import bpy
 # Delete all existing objects, like the default cube, light and camera.
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
-
-# Place the light.
-bpy.ops.object.light_add(type='SUN', radius=2, location=(0, 0, 0))
-
-# Place a camera.
-bpy.ops.object.camera_add(enter_editmode=False, align='VIEW', location=(30, 3*np.pi, 0),
-                          rotation=(np.pi/2, 0., np.pi/2))
-bpy.context.scene.camera = bpy.data.objects['Camera']
 
 # Change the background color.
 bpy.data.worlds["World"].node_tree.nodes["Background"].inputs[0].default_value = (1, 1, 1, 1)
