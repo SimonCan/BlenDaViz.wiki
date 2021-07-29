@@ -77,6 +77,7 @@ Now you can render the scene by pressing F12.
 
 ![MarkerPlot](https://github.com/SimonCan/BlenDaViz/blob/master/docs/marker_plot.png)
 
+
 ## Line Plots
 A line plot is very similar to a marker plot. It draws the data points as a line/tube.
 
@@ -91,7 +92,7 @@ z = 2*np.sin(y)
 pl = blt.plot(x, y, z, radius=0.5)
 ```
 
-[[https://github.com/SimonCan/BlenDaViz/doc/line_plot.png?raw=true "Line plot in BlenDaViz"]]
+![LinePlot](https://github.com/SimonCan/BlenDaViz/blob/master/docs/line_plot.png)
 
 
 ## Mesh Plots
@@ -107,7 +108,8 @@ z = (1 - x**2-y**2)*np.exp(-(x**2+y**2)/5)
 # Genereate the mesh plot.
 mesh = blt.mesh(x, y, z)
 ```
-![Mesh plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/mesh_plot.png?raw=true "Mesh plot in BlenDaViz")
+
+![MeshPlot](https://github.com/SimonCan/BlenDaViz/blob/master/docs/mesh_plot.png)
 
 
 ## Quiver Plots
@@ -126,7 +128,8 @@ ww = 0.3*zz + 0.8
 # Genereate the quiver plot.
 quiver = blt.quiver(xx, yy, zz, uu, vv, ww, length='magnitude', color='magnitude')
 ```
-![Quiver plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/quiver_plot.png?raw=true "Quiver plot in BlenDaViz")
+
+![QuiverPlot](https://github.com/SimonCan/BlenDaViz/blob/master/docs/quiver_plot.png)
 
 
 ## Contour Plots
@@ -143,7 +146,8 @@ phi = np.sin(3*xx) + np.cos(2*yy) + np.sin(zz)
 # Genereate the contour plot.
 contour = blt.contour(phi, xx, yy, zz)
 ```
-![Contour plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/contour_plot.png?raw=true "Contour plot in BlenDaViz")
+
+![ContourPlot](https://github.com/SimonCan/BlenDaViz/blob/master/docs/contour_plot.png)
 
 
 ## Streamline Plots
@@ -164,7 +168,8 @@ seeds = np.array([np.random.random(10)*2-1, np.zeros(10), np.random.random(10)*2
 # Generate the streamline plot.
 streamlines = blt.streamlines(x, y, z, u, v, w, seeds=seeds, integration_time=100, integration_steps=80)
 ```
-![Streamline plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/streamlines_plot.png?raw=true "Streamline plot in BlenDaViz")
+
+![StreamlinePlot](https://github.com/SimonCan/BlenDaViz/blob/master/docs/streamlines_plot.png)
 
 
 # Plotting Without the Blender GUI
