@@ -75,9 +75,7 @@ pl.plot()
 ```
 Now you can render the scene by pressing F12.
 
-
-[[https://github.com/SimonCan/BlenDaViz/doc/marker_plot.png|alt=MarkerPlotInBlenDaViz]]
-
+![MarkerPlot](https://github.com/SimonCan/BlenDaViz/blob/master/docs/marker_plot.png)
 
 ## Line Plots
 A line plot is very similar to a marker plot. It draws the data points as a line/tube.
