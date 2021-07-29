@@ -75,7 +75,8 @@ pl.plot()
 ```
 Now you can render the scene by pressing F12.
 
-![Marker plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/marker_plot.png?raw=true "Marker plot in BlenDaViz")
+
+[[https://github.com/SimonCan/BlenDaViz/doc/marker_plot.png|alt=MarkerPlotInBlenDaViz]]
 
 
 ## Line Plots
@@ -92,7 +93,7 @@ z = 2*np.sin(y)
 pl = blt.plot(x, y, z, radius=0.5)
 ```
 
-![Line plot](https://github.com/SimonCan/BlenDaViz/blob/master/doc/line_plot.png?raw=true "Line plot in BlenDaViz")
+[[https://github.com/SimonCan/BlenDaViz/doc/line_plot.png?raw=true "Line plot in BlenDaViz"]]
 
 
 ## Mesh Plots
