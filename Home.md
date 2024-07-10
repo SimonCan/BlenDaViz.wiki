@@ -28,26 +28,26 @@ Let us call this directory `blender_dir`.
 
 3. **Install the required Python libraries for the correct version.** </br>
 For this you need to verify the version of the inbuilt Python of Blender.
-You find this in the directory `2.8X/python/bin/` and replace `X` with the right Blender version.
-For Blender 2.81 this is `python3.7m`.
+You find this in the directory `4.1/python/bin/` and replace `4.1` with the right Blender version.
+For Blender 4.1.1 this is `python3.11`.
 Now install the required libraries using pip for the correct Python version:
 ```bash
 cd blender_dir/2.8X/python/bin
-./python3.7m -m ensurepip
-./python3.7m -m pip install numpy
-./python3.7m -m pip install scipy
-./python3.7m -m pip install eqtools
-./python3.7m -m pip install matplotlib
-./python3.7m -m pip install scikit-image
+./python3.11 -m ensurepip
+./python3.11 -m pip install numpy
+./python3.11 -m pip install scipy
+./python3.11 -m pip install eqtools
+./python3.11 -m pip install matplotlib
+./python3.11 -m pip install scikit-image
 ```
 
 4. **Upgrade the installed libraries (recommended).** </br>
 You should do this step in case you are getting error messages when using the plotting commands.
 ```bash
-./python3.7m -m pip install numpy --upgrade
-./python3.7m -m pip install scipy --upgrade
-./python3.7m -m pip install eqtools --upgrade
-./python3.7m -m pip install matplotlib --upgrade
+./python3.11 -m pip install numpy --upgrade
+./python3.11 -m pip install scipy --upgrade
+./python3.11 -m pip install eqtools --upgrade
+./python3.11 -m pip install matplotlib --upgrade
 ```
 # Usage and Examples
 
